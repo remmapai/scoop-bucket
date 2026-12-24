@@ -35,7 +35,8 @@ jobs:
           $ErrorActionPreference = 'Stop'
           scoop --version
           python --version
-          scoop bucket add remmap "$env:GITHUB_WORKSPACE"
+          $bucketUrl = "file:///" + ($env:GITHUB_WORKSPACE -replace '\\', '/')
+          scoop bucket add remmap $bucketUrl
           foreach ($m in Get-ChildItem bucket -Filter *.json | Sort-Object Name) {
             $name = $m.BaseName
             scoop install "remmap/$name"
