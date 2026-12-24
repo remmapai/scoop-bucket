@@ -1,12 +1,12 @@
 {
-    "version": "0.1.1",
+    "version": "0.2.0",
     "description": "Living, verified crosswalk and drift detector for AI and agent security frameworks (MITRE ATLAS, OWASP GenAI/Agentic/MCP, CSA MAESTRO, NIST) with STIX 2.1 export and a read-only stdio MCP server",
     "homepage": "https://remmap.com/tools",
     "license": "MIT",
     "depends": "python",
-    "url": "https://github.com/remmapai/remmap-crosswalk/archive/refs/tags/v0.1.1.tar.gz",
-    "hash": "2c758120a55ffdf0570948fdc1c03dec5122e6638895e43712a2bc84cbf80e75",
-    "extract_dir": "remmap-crosswalk-0.1.1",
+    "url": "https://github.com/remmapai/remmap-crosswalk/archive/refs/tags/v0.2.0.tar.gz",
+    "hash": "18cae0f164da8afbf959a458a7f62606b55e919c8ef040a3a82344bd89173e68",
+    "extract_dir": "remmap-crosswalk-0.2.0",
     "pre_install": [
         "$py = Get-Command python -ErrorAction SilentlyContinue",
         "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
