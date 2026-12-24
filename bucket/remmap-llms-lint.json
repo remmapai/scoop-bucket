@@ -1,0 +1,26 @@
+{
+    "version": "0.1.0",
+    "description": "Zero-dependency llms.txt and llms-full.txt linter for CLI and CI: structure, link health, token budgets and freshness",
+    "homepage": "https://github.com/remmapai/remmap-llms-lint",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap-llms-lint/archive/refs/tags/v0.1.0.tar.gz",
+    "hash": "7d1ab7162d1352927455c7d1f7691e13391814826c898f5796844fe81eff2d44",
+    "extract_dir": "remmap-llms-lint-0.1.0",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.10 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-llms-lint.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap_llms_lint %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-llms-lint.cmd",
+    "notes": "remmap-llms-lint requires Python 3.10 or newer on PATH."
+}

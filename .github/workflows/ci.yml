@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate manifest schema, URLs and SHA256 hashes
+        shell: pwsh
+        run: ./scripts/validate.ps1
+
+      - name: Install every manifest with Scoop
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          scoop --version
+          python --version
+          scoop bucket add remmap "$env:GITHUB_WORKSPACE"
+          foreach ($m in Get-ChildItem bucket -Filter *.json | Sort-Object Name) {
+            $name = $m.BaseName
+            scoop install "remmap/$name"
+            if ($LASTEXITCODE -ne 0) { throw "scoop install remmap/$name failed" }
+          }
+          scoop list
+
+      - name: Run each installed tool
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $checks = @{
+            'remmap-check' = 'audit'
+            'remmap-threats' = 'usage: remmap-threats'
+            'remmap-mcp-conformance' = '--stdio'
+            'remmap-llms-lint' = 'llms'
+          }
+          foreach ($name in $checks.Keys | Sort-Object) {
+            $out = (& $name --help 2>&1 | Out-String)
+            Write-Host "---- $name --help ----"
+            Write-Host $out
+            if ($LASTEXITCODE -ne 0) { throw "$name --help exited with $LASTEXITCODE" }
+            if ($out -notlike "*$($checks[$name])*") { throw "$name --help output did not contain '$($checks[$name])'" }
+          }
+
+      - name: Uninstall every manifest
+        shell: pwsh
+        run: |
+          foreach ($m in Get-ChildItem bucket -Filter *.json) { scoop uninstall $m.BaseName }

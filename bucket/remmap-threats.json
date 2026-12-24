@@ -1,0 +1,26 @@
+{
+    "version": "0.1.0",
+    "description": "CLI and SDK for the RemMap AI and MCP security threat feed (JSON, Atom, RSS, STIX 2.1)",
+    "homepage": "https://remmap.com/threats",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://files.pythonhosted.org/packages/9c/da/d5b5707b56bb10b0e4aa3c0f154a61c2725f078504d7f512dc7bd9563dd3/remmap_threats-0.1.0.tar.gz",
+    "hash": "d52dc0614994840fc7e9f3bcd89543d70c9ba15acba7ecb80e23e38e6335a5ba",
+    "extract_dir": "remmap_threats-0.1.0",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.10 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-threats.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap_threats %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-threats.cmd",
+    "notes": "remmap-threats requires Python 3.10 or newer on PATH."
+}
