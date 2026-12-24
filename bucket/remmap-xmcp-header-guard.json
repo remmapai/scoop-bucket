@@ -5,7 +5,7 @@
     "license": "MIT",
     "depends": "python",
     "url": "https://github.com/remmapai/remmap-xmcp-header-guard/archive/refs/tags/v0.1.0.tar.gz",
-    "hash": "9b7d8be4da8876feff74765e11f4ab8e003b959b7d524e1642982ae226fccd75",
+    "hash": "97e381501dc2de70c0465d56d04a9c646d2d40f809c465e3a0842334d130a260",
     "extract_dir": "remmap-xmcp-header-guard-0.1.0",
     "pre_install": [
         "$py = Get-Command python -ErrorAction SilentlyContinue",
