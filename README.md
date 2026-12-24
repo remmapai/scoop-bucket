@@ -24,6 +24,7 @@ scoop install remmap/remmap-threats
 scoop install remmap/remmap-mcp-conformance
 scoop install remmap/remmap-llms-lint
 scoop install remmap/remmap-xmcp-header-guard
+scoop install remmap/remmap-crosswalk
 ```
 
 ## Tools
@@ -34,6 +35,7 @@ scoop install remmap/remmap-xmcp-header-guard
 | [`remmap-threats`](bucket/remmap-threats.json) | `remmap-threats` | Query the RemMap AI and MCP security threat feed (JSON, Atom, RSS, STIX 2.1). | [PyPI: remmap-threats](https://pypi.org/project/remmap-threats/) |
 | [`remmap-mcp-conformance`](bucket/remmap-mcp-conformance.json) | `remmap-mcp-conformance` | Test MCP servers (Streamable HTTP and stdio) for protocol conformance, schema validity and security headers. | [GitHub: remmap-mcp-conformance](https://github.com/remmapai/remmap-mcp-conformance) |
 | [`remmap-llms-lint`](bucket/remmap-llms-lint.json) | `remmap-llms-lint` | Lint `llms.txt` and `llms-full.txt` files for structure, link health, token budgets and freshness. | [GitHub: remmap-llms-lint](https://github.com/remmapai/remmap-llms-lint) |
+| [`remmap-crosswalk`](bucket/remmap-crosswalk.json) | `remmap-crosswalk` | Audit cross-framework mappings between MITRE ATLAS, OWASP GenAI/Agentic/MCP, CSA MAESTRO and NIST AI RMF for stale identifiers; export JSON or STIX 2.1, or serve a read-only MCP server. | [GitHub: remmap-crosswalk](https://github.com/remmapai/remmap-crosswalk) |
 
 Each manifest downloads a pinned, SHA256-verified source archive and installs a small launcher that runs the tool with your Python 3.10+ interpreter. The tools have no third-party Python dependencies.
 

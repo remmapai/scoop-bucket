@@ -1,0 +1,26 @@
+{
+    "version": "0.1.1",
+    "description": "Living, verified crosswalk and drift detector for AI and agent security frameworks (MITRE ATLAS, OWASP GenAI/Agentic/MCP, CSA MAESTRO, NIST) with STIX 2.1 export and a read-only stdio MCP server",
+    "homepage": "https://remmap.com/tools",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap-crosswalk/archive/refs/tags/v0.1.1.tar.gz",
+    "hash": "2c758120a55ffdf0570948fdc1c03dec5122e6638895e43712a2bc84cbf80e75",
+    "extract_dir": "remmap-crosswalk-0.1.1",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.10 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-crosswalk.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap_crosswalk %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-crosswalk.cmd",
+    "notes": "remmap-crosswalk requires Python 3.10 or newer on PATH."
+}
