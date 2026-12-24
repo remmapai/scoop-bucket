@@ -17,6 +17,18 @@ jobs:
         shell: pwsh
         run: ./scripts/validate.ps1
 
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+            Invoke-RestMethod -Uri 'https://get.scoop.sh' -OutFile "$env:RUNNER_TEMP\install-scoop.ps1"
+            & "$env:RUNNER_TEMP\install-scoop.ps1" -RunAsAdmin
+          }
+          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
+          "$env:USERPROFILE\scoop\shims" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          scoop --version
+
       - name: Install every manifest with Scoop
         shell: pwsh
         run: |
