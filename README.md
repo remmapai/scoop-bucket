@@ -23,6 +23,7 @@ Install any of the other tools the same way:
 scoop install remmap/remmap-threats
 scoop install remmap/remmap-mcp-conformance
 scoop install remmap/remmap-llms-lint
+scoop install remmap/remmap-xmcp-header-guard
 ```
 
 ## Tools

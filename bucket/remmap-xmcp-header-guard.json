@@ -1,0 +1,26 @@
+{
+    "version": "0.1.0",
+    "description": "Zero-dependency MCP HTTP & gateway header security auditor for CLI and CI: X-Mesh-Mcp-Tool spoofing guard, Origin/DNS-rebinding, CORS, Host, and MCP session hygiene",
+    "homepage": "https://github.com/remmapai/remmap-xmcp-header-guard",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap-xmcp-header-guard/archive/refs/tags/v0.1.0.tar.gz",
+    "hash": "9b7d8be4da8876feff74765e11f4ab8e003b959b7d524e1642982ae226fccd75",
+    "extract_dir": "remmap-xmcp-header-guard-0.1.0",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.10 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-xmcp-header-guard.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap_xmcp_header_guard %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-xmcp-header-guard.cmd",
+    "notes": "remmap-xmcp-header-guard requires Python 3.10 or newer on PATH."
+}
