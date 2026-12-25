@@ -1,0 +1,26 @@
+{
+    "version": "0.1.0",
+    "description": "Zero-dependency offline CycloneDX and SPDX SBOM quality, NTIA Minimum Elements, and CISA 2025 validator",
+    "homepage": "https://github.com/remmapai/remmap-sbom-validator",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap-sbom-validator/archive/refs/tags/v0.1.0.tar.gz",
+    "hash": "193fc1aa1cef5c75c2547f58bedec8da0d4a7cfa4a250ba99c9bf9de2667cfc1",
+    "extract_dir": "remmap-sbom-validator-0.1.0",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.10 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-sbom-validator.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap_sbom_validator %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-sbom-validator.cmd",
+    "notes": "remmap-sbom-validator requires Python 3.10 or newer on PATH."
+}
