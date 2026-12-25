@@ -1,12 +1,12 @@
 {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Zero-dependency offline security auditor for GitHub Actions, GitLab CI, and CircleCI workflows",
     "homepage": "https://github.com/remmapai/remmap-ci-audit",
     "license": "MIT",
     "depends": "python",
-    "url": "https://github.com/remmapai/remmap-ci-audit/archive/refs/tags/v0.1.0.tar.gz",
-    "hash": "32cfedf285211850b3544d2f3c04405b7a9af4640ce19304ab1cf946d56ca010",
-    "extract_dir": "remmap-ci-audit-0.1.0",
+    "url": "https://github.com/remmapai/remmap-ci-audit/archive/refs/tags/v0.1.1.tar.gz",
+    "hash": "9e2fbe362a4a6671cd3566432712da0cceef1fd84da712f6e31826e9c53a1ca7",
+    "extract_dir": "remmap-ci-audit-0.1.1",
     "pre_install": [
         "$py = Get-Command python -ErrorAction SilentlyContinue",
         "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
