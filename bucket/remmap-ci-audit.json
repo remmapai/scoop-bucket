@@ -1,0 +1,26 @@
+{
+    "version": "0.1.0",
+    "description": "Zero-dependency offline security auditor for GitHub Actions, GitLab CI, and CircleCI workflows",
+    "homepage": "https://github.com/remmapai/remmap-ci-audit",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap-ci-audit/archive/refs/tags/v0.1.0.tar.gz",
+    "hash": "32cfedf285211850b3544d2f3c04405b7a9af4640ce19304ab1cf946d56ca010",
+    "extract_dir": "remmap-ci-audit-0.1.0",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.9 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.9 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-ci-audit.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap_ci_audit %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-ci-audit.cmd",
+    "notes": "remmap-ci-audit requires Python 3.9 or newer on PATH."
+}

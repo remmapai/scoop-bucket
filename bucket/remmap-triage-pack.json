@@ -1,0 +1,26 @@
+{
+    "version": "0.1.0",
+    "description": "Safe, read-only first-responder cyber triage checklists and offline incident snapshot & IOC verifier",
+    "homepage": "https://github.com/remmapai/remmap-triage-pack",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap-triage-pack/archive/refs/tags/v0.1.0.tar.gz",
+    "hash": "23255b655326b35fd1282967dc7b9721b701390302bc62f861329991584e798b",
+    "extract_dir": "remmap-triage-pack-0.1.0",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.9 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.9 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-triage-pack.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap_triage_pack %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-triage-pack.cmd",
+    "notes": "remmap-triage-pack requires Python 3.9 or newer on PATH."
+}
