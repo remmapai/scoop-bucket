@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "description": "Zero-dependency offline security auditor for Kubernetes, Helm, Terraform, Dockerfiles, and Docker Compose",
+    "homepage": "https://github.com/remmapai/remmap-k8s-iac-audit",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap-k8s-iac-audit/archive/refs/tags/v0.2.0.tar.gz",
+    "hash": "3ca032c11d046f40d67ac7be2777a65a2efb8a5f4e55efbe5b8b9006e390d502",
+    "extract_dir": "remmap-k8s-iac-audit-0.2.0",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.10 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-k8s-iac-audit.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap_k8s_iac_audit %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-k8s-iac-audit.cmd",
+    "notes": "remmap-k8s-iac-audit requires Python 3.10 or newer on PATH."
+}
