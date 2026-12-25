@@ -1,12 +1,12 @@
 {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Offline zero-dependency static security scanner for AI agent skills, instruction files, agent manifests, and MCP configs",
     "homepage": "https://github.com/remmapai/remmap-skill-scan",
     "license": "MIT",
     "depends": "python",
-    "url": "https://github.com/remmapai/remmap-skill-scan/archive/refs/tags/v0.1.0.tar.gz",
-    "hash": "5fe08a21ccc82ee336636db5d84974dcfe56945dc5b96e9ef90a65621cbc25b4",
-    "extract_dir": "remmap-skill-scan-0.1.0",
+    "url": "https://github.com/remmapai/remmap-skill-scan/archive/refs/tags/v0.2.0.tar.gz",
+    "hash": "3e2170467cf867518f331e202893fd16f1f91253ccfbf5ab154b68a4dfd8c2b8",
+    "extract_dir": "remmap-skill-scan-0.2.0",
     "pre_install": [
         "$py = Get-Command python -ErrorAction SilentlyContinue",
         "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
