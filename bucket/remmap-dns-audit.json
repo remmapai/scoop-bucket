@@ -1,0 +1,26 @@
+{
+    "version": "0.1.0",
+    "description": "Zero-dependency offline DNS & DNSSEC security auditor for BIND zones, named.conf, Terraform DNS, and JSON snapshots",
+    "homepage": "https://github.com/remmapai/remmap-dns-audit",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap-dns-audit/archive/refs/tags/v0.1.0.tar.gz",
+    "hash": "67f1263213f4312ca5035012a8beaea31562b5bbe48d95b7663c0b293abafc3e",
+    "extract_dir": "remmap-dns-audit-0.1.0",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.9 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.9 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-dns-audit.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set "PYTHONPATH=%~dp0src"', 'python -m remmap_dns_audit %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-dns-audit.cmd",
+    "notes": "remmap-dns-audit requires Python 3.9 or newer on PATH."
+}

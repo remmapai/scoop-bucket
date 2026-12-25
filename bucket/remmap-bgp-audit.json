@@ -1,0 +1,26 @@
+{
+    "version": "0.1.0",
+    "description": "Zero-dependency offline BGP & RPKI/ROA security auditor for FRR, BIRD, Cisco IOS/NX-OS, Arista EOS, Junos, and ROA snapshots",
+    "homepage": "https://github.com/remmapai/remmap-bgp-audit",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap-bgp-audit/archive/refs/tags/v0.1.0.tar.gz",
+    "hash": "9a7376cdec55efe9259fe6e5308eb5230fb7853e8b6c144558ac1c75b3e8024c",
+    "extract_dir": "remmap-bgp-audit-0.1.0",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.9 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.9 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-bgp-audit.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set "PYTHONPATH=%~dp0src"', 'python -m remmap_bgp_audit %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-bgp-audit.cmd",
+    "notes": "remmap-bgp-audit requires Python 3.9 or newer on PATH."
+}
