@@ -17,7 +17,7 @@
     "installer": {
         "script": [
             "$launcher = Join-Path $dir 'remmap-dns-audit.cmd'",
-            "$lines = @('@echo off', 'setlocal', 'set "PYTHONPATH=%~dp0src"', 'python -m remmap_dns_audit %*', 'exit /b %ERRORLEVEL%')",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap_dns_audit %*', 'exit /b %ERRORLEVEL%')",
             "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
         ]
     },
