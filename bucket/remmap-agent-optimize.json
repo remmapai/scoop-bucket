@@ -1,0 +1,26 @@
+{
+    "version": "0.1.0",
+    "description": "Zero-dependency offline AI agent optimization and health auditor",
+    "homepage": "https://github.com/remmapai/remmap-agent-optimize",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap-agent-optimize/archive/refs/tags/v0.1.0.tar.gz",
+    "hash": "770d7d613122a3e0ffe97c5810bb4ef4f209b991a589701b031ad3ce295df796",
+    "extract_dir": "remmap-agent-optimize-0.1.0",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.10 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-agent-optimize.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap_agent_optimize %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-agent-optimize.cmd",
+    "notes": "remmap-agent-optimize requires Python 3.10 or newer on PATH."
+}
