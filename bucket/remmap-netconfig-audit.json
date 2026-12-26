@@ -1,0 +1,26 @@
+{
+    "version": "0.1.1",
+    "description": "Zero-dependency offline security auditor for router and switch configurations (Cisco IOS/NX-OS, Arista EOS, Juniper Junos, FRRouting)",
+    "homepage": "https://github.com/remmapai/remmap-netconfig-audit",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap-netconfig-audit/archive/refs/tags/v0.1.1.tar.gz",
+    "hash": "43276ec6d283b9278d195077edd59672b831190064416c71846096ead1b0bfd5",
+    "extract_dir": "remmap-netconfig-audit-0.1.1",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.10 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap-netconfig-audit.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap_netconfig_audit %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap-netconfig-audit.cmd",
+    "notes": "remmap-netconfig-audit requires Python 3.10 or newer on PATH."
+}
