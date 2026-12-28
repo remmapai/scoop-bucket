@@ -14,7 +14,7 @@ Add this bucket and install a tool:
 
 ```powershell
 scoop bucket add remmap https://github.com/remmapai/scoop-bucket
-scoop install remmap/remmap-check
+scoop install remmap/remmap
 ```
 
 Install any of the other tools the same way:
@@ -31,6 +31,7 @@ scoop install remmap/remmap-crosswalk
 
 | Manifest | Command | What it does | Source |
 |---|---|---|---|
+| [`remmap`](bucket/remmap.json) | `remmap` | Unified AI, MCP, agentic, ML model, and Snowflake security CLI and MCP server, with SARIF 2.1.0 and OCSF 1.3.0 output. | [PyPI: remmap](https://pypi.org/project/remmap/) |
 | [`remmap-check`](bucket/remmap-check.json) | `remmap-check` | Audit, fix and verify AI-agent readiness for websites, APIs, MCP servers and A2A agents. | [PyPI: remmap-check](https://pypi.org/project/remmap-check/) |
 | [`remmap-threats`](bucket/remmap-threats.json) | `remmap-threats` | Query the RemMap AI and MCP security threat feed (JSON, Atom, RSS, STIX 2.1). | [PyPI: remmap-threats](https://pypi.org/project/remmap-threats/) |
 | [`remmap-mcp-conformance`](bucket/remmap-mcp-conformance.json) | `remmap-mcp-conformance` | Test MCP servers (Streamable HTTP and stdio) for protocol conformance, schema validity and security headers. | [GitHub: remmap-mcp-conformance](https://github.com/remmapai/remmap-mcp-conformance) |
@@ -50,7 +51,7 @@ scoop bucket rm remmap
 
 ## Other install options
 
-- macOS and Linux: `brew install remmapai/tap/remmap-check` ([Homebrew tap](https://github.com/remmapai/homebrew-tap))
+- macOS and Linux: `brew install remmapai/tap/remmap` ([Homebrew tap](https://github.com/remmapai/homebrew-tap))
 - Python: `pip install remmap-check` or `uvx remmap-check --help` ([PyPI](https://pypi.org/project/remmap-check/))
 - Node.js: `npx @remmap/check` ([npm](https://www.npmjs.com/package/@remmap/check))
 

@@ -1,0 +1,26 @@
+{
+    "version": "0.4.1",
+    "description": "Unified offline AI, MCP, agentic, ML model, and Snowflake security CLI",
+    "homepage": "https://github.com/remmapai/remmap",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://github.com/remmapai/remmap/archive/refs/tags/v0.4.1.tar.gz",
+    "hash": "924fe83a5a102e308eae66be5d3b2a55d911ffc7013060ac44f96bc6db85b07d",
+    "extract_dir": "remmap-0.4.1",
+    "pre_install": [
+        "$py = Get-Command python -ErrorAction SilentlyContinue",
+        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+        "if (-not $py) { throw 'Python 3.10 or newer is required. Install it with: scoop install python' }",
+        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'",
+        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required.' }"
+    ],
+    "installer": {
+        "script": [
+            "$launcher = Join-Path $dir 'remmap.cmd'",
+            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap %*', 'exit /b %ERRORLEVEL%')",
+            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+        ]
+    },
+    "bin": "remmap.cmd",
+    "notes": "remmap requires Python 3.10 or newer on PATH."
+}
