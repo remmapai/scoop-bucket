@@ -1,26 +1,26 @@
 {
-    "version": "0.20.0",
-    "description": "Unified offline AI, MCP, agentic, ML model, and Snowflake security CLI",
-    "homepage": "https://github.com/remmapai/remmap",
-    "license": "MIT",
-    "depends": "python",
-    "url": "https://github.com/remmapai/remmap/archive/refs/tags/v0.20.0.tar.gz",
-    "hash": "6ed2f9c503615e5a4835b4da44884f355e540215f03b738ed8d179ead96e4479",
-    "extract_dir": "remmap-0.20.0",
-    "pre_install": [
-        "$py = Get-Command python -ErrorAction SilentlyContinue",
-        "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
-        "if (-not $py) { throw 'Python 3.10 or newer is required. Install it with: scoop install python' }",
-        "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'",
-        "if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required.' }"
-    ],
-    "installer": {
-        "script": [
-            "$launcher = Join-Path $dir 'remmap.cmd'",
-            "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap %*', 'exit /b %ERRORLEVEL%')",
-            "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
-        ]
-    },
-    "bin": "remmap.cmd",
-    "notes": "remmap requires Python 3.10 or newer on PATH."
+  "version": "0.21.0",
+  "description": "Unified offline AI, MCP, agentic, ML model, and Snowflake security CLI",
+  "homepage": "https://github.com/remmapai/remmap",
+  "license": "MIT",
+  "depends": "python",
+  "url": "https://github.com/remmapai/remmap/archive/refs/tags/v0.21.0.tar.gz",
+  "hash": "1d0746239818f3d81b8b9424f8487e2a90fc3a27443b8968d86e0377156f7e4a",
+  "extract_dir": "remmap-0.21.0",
+  "pre_install": [
+    "$py = Get-Command python -ErrorAction SilentlyContinue",
+    "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
+    "if (-not $py) { throw 'Python 3.10 or newer is required. Install it with: scoop install python' }",
+    "& $py.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'",
+    "if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required.' }"
+  ],
+  "installer": {
+    "script": [
+      "$launcher = Join-Path $dir 'remmap.cmd'",
+      "$lines = @('@echo off', 'setlocal', 'set \"PYTHONPATH=%~dp0src\"', 'python -m remmap %*', 'exit /b %ERRORLEVEL%')",
+      "Set-Content -LiteralPath $launcher -Value $lines -Encoding ASCII"
+    ]
+  },
+  "bin": "remmap.cmd",
+  "notes": "remmap requires Python 3.10 or newer on PATH."
 }
