@@ -6,7 +6,7 @@
     "depends": "python",
     "url": "https://github.com/remmapai/remmap/archive/refs/tags/v0.20.0.tar.gz",
     "hash": "6ed2f9c503615e5a4835b4da44884f355e540215f03b738ed8d179ead96e4479",
-    "extract_dir": "remmap-0.19.2",
+    "extract_dir": "remmap-0.20.0",
     "pre_install": [
         "$py = Get-Command python -ErrorAction SilentlyContinue",
         "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
