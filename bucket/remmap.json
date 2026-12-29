@@ -1,12 +1,12 @@
 {
-    "version": "0.16.0",
+    "version": "0.17.0",
     "description": "Unified offline AI, MCP, agentic, ML model, and Snowflake security CLI",
     "homepage": "https://github.com/remmapai/remmap",
     "license": "MIT",
     "depends": "python",
-    "url": "https://github.com/remmapai/remmap/archive/refs/tags/v0.16.0.tar.gz",
-    "hash": "3aa05b4d96bb85bd7d07fb0f20ee31a78ee589bccfcef6fa3d2d940634cafa78",
-    "extract_dir": "remmap-0.16.0",
+    "url": "https://github.com/remmapai/remmap/archive/refs/tags/v0.17.0.tar.gz",
+    "hash": "08e4f50091be8d38c7065d12b7d9ef3bd208240bbb342315b740647390c8b3e7",
+    "extract_dir": "remmap-0.17.0",
     "pre_install": [
         "$py = Get-Command python -ErrorAction SilentlyContinue",
         "if (-not $py) { $py = Get-Command py -ErrorAction SilentlyContinue }",
