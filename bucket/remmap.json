@@ -1,6 +1,6 @@
 {
   "version": "0.28.4",
-  "description": "Unified offline AI, MCP, agentic, ML model, and Snowflake security CLI",
+  "description": "Unified offline AI, MCP, agentic, ML model, and Snowflake security and optimization CLI",
   "homepage": "https://github.com/remmapai/remmap",
   "license": "MIT",
   "depends": "python",
